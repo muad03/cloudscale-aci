@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334"/></marker></defs>
+  <rect width="1000" height="500" fill="#fff"/>
+  <g fill="#f3f6fa" stroke="#9aa9bb">
+    <rect x="250" y="30" width="270" height="290" rx="8"/>
+    <rect x="640" y="30" width="340" height="215" rx="8"/>
+    <rect x="640" y="290" width="340" height="110" rx="8"/>
+  </g>
+  <g font-weight="600">
+    <text x="265" y="55">GitHub Actions (terraform.yml)</text>
+    <text x="655" y="55">Azure: muad-aladl-proj2-aci-rg</text>
+    <text x="655" y="315">Azure: muad-aladl-tfstate-rg</text>
+  </g>
+  <g fill="#fff" stroke="#556">
+    <rect x="20" y="75" width="150" height="60" rx="6"/>
+    <rect x="270" y="75" width="230" height="50" rx="6"/>
+    <rect x="270" y="150" width="230" height="50" rx="6"/>
+    <rect x="270" y="225" width="110" height="70" rx="6" fill="#fff4d6"/>
+    <rect x="400" y="225" width="100" height="70" rx="6"/>
+    <rect x="660" y="80" width="300" height="140" rx="6" fill="#e6eefb" stroke="#4a78c2"/>
+    <rect x="700" y="150" width="220" height="50" rx="6"/>
+    <rect x="660" y="330" width="300" height="50" rx="6"/>
+    <rect x="270" y="420" width="230" height="50" rx="6"/>
+    <rect x="735" y="430" width="150" height="45" rx="6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="95" y="101">Developer</text><text x="95" y="122" font-size="13">code + Dockerfile</text>
+    <text x="385" y="105">Check image and code</text>
+    <text x="385" y="172">Pull request:</text><text x="385" y="191">terraform plan</text>
+    <text x="325" y="256">Manual</text><text x="325" y="276">approval</text>
+    <text x="450" y="256">terraform</text><text x="450" y="276">apply</text>
+    <text x="810" y="105">Container Instance: muad-aladl-aci</text><text x="810" y="128" font-size="13">public IP + DNS label muad-aladl-proj2</text>
+    <text x="810" y="180">nginx container, port 80</text>
+    <text x="810" y="360">Storage: terraform state</text>
+    <text x="385" y="441">Docker Hub</text><text x="385" y="460" font-size="13">muad03/cloudscale-aci</text>
+    <text x="810" y="458">Visitor</text>
+  </g>
+  <g fill="none" stroke="#334" stroke-width="1.6" marker-end="url(#a)">
+    <path d="M170 100H266"/><path d="M95 135V445H266"/>
+    <path d="M385 125V146"/><path d="M380 260H396"/>
+    <path d="M500 245H580V130H656"/><path d="M500 275H600V355H656"/>
+    <path d="M500 445H620V175H696"/>
+    <path d="M885 452H992V175H924"/>
+  </g>
+  <g font-size="13" fill="#334">
+    <text x="183" y="92">git push</text><text x="105" y="437">docker push</text>
+    <text x="528" y="122">create / update</text><text x="528" y="437">pull image</text>
+    <text x="608" y="347">state</text><text x="900" y="445">HTTP</text>
+  </g>
+</svg>
