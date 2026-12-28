@@ -1,0 +1,78 @@
+name: Terraform
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Never let two runs change Azure at the same time
+concurrency:
+  group: terraform-${{ github.ref }}
+
+# How Terraform logs in: a short-lived GitHub token (OIDC), no password
+env:
+  ARM_USE_OIDC: "true"
+  ARM_USE_AZUREAD: "true"
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  # Every pull request and every push to main
+  check:
+    name: Check image and code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the image and open the page
+        run: |
+          docker build -t web:test .
+          docker run -d -p 8080:80 web:test
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8080 | grep "Muad Aladl"
+
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform fmt -check
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  # Pull request: show what would change, change nothing
+  plan:
+    name: Terraform plan
+    needs: check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets the job ask GitHub for an OIDC token
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform init -input=false
+      - run: terraform plan -input=false
+
+  # Push to main: waits for a manual approval (the "production" environment)
+  apply:
+    name: Terraform apply
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+      - run: terraform init -input=false
+      - run: terraform apply -input=false -auto-approve
+
+      - name: Check that the website answers
+        run: |
+          URL=$(terraform output -raw website_url)
+          curl --fail --silent --show-error --retry 20 --retry-delay 5 --retry-all-errors "$URL" | grep "Muad Aladl"
+          echo "Website: $URL" >> "$GITHUB_STEP_SUMMARY"
