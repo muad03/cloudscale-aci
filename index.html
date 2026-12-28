@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudScale | Project 2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #ffffff;
+      padding: 24px;
+    }
+
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .company {
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #7fd3ff;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+
+
+    .name-en {
+      font-size: 20px;
+      color: #cfe9f7;
+      margin-bottom: 28px;
+    }
+
+    .info {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #d9e6ee;
+      margin-bottom: 28px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .stack span {
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(127, 211, 255, 0.15);
+      border: 1px solid rgba(127, 211, 255, 0.35);
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #9fb6c3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="company">CloudScale</div>
+    <h1>Hello from Azure Container Instances!</h1>
+
+    <div class="name-en">Deployed by Muad Aladl (ID 3719)</div>
+
+    <p class="info">
+      This web application runs inside a Docker container on
+      Azure Container Instances (ACI), provisioned with Terraform
+      and deployed automatically with GitHub Actions.
+    </p>
+
+    <div class="stack">
+      <span>Docker</span>
+      <span>Docker Hub</span>
+      <span>Terraform</span>
+      <span>Azure ACI</span>
+      <span>GitHub Actions</span>
+    </div>
+
+    <footer>Version 1 | Project 2 | Cloud Computing &amp; DevOps Engineering</footer>
+  </div>
+</body>
+</html>

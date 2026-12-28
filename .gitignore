@@ -1,0 +1,7 @@
+# Terraform (the state can contain secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
