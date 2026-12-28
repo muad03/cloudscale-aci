@@ -45,6 +45,6 @@
   <g font-size="13" fill="#334">
     <text x="183" y="92">git push</text><text x="105" y="437">docker push</text>
     <text x="528" y="122">create / update</text><text x="528" y="437">pull image</text>
-    <text x="608" y="347">state</text><text x="900" y="445">HTTP</text>
+    <text x="608" y="375">state</text><text x="900" y="445">HTTP</text>
   </g>
 </svg>
