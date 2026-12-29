@@ -19,7 +19,7 @@ variable "docker_image" {
 variable "image_tag" {
   description = "Version of the image to run"
   type        = string
-  default     = "v1"
+  default     = "v2"
 }
 
 variable "container_port" {
