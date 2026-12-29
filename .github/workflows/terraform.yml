@@ -3,8 +3,10 @@ name: Terraform
 on:
   pull_request:
     branches: [main]
+    paths-ignore: ["**.md", "docs/**"] # documentation does not change Azure
   push:
     branches: [main]
+    paths-ignore: ["**.md", "docs/**"] # documentation does not change Azure
 
 permissions:
   contents: read
